@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#020617">
+  <title>World Explorer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>tailwind.config = { darkMode: "selector" };</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-white">
+  <div id="app">
+    <!-- DESKTOP HEADER: logo and controls stay together in the top glass bar -->
+    <header class="fixed inset-x-0 top-0 z-50 hidden w-full lg:block">
+      <nav class="relative flex w-full items-center justify-between gap-3 rounded-b-3xl border-b border-slate-300/80 bg-gradient-to-b from-white/85 via-white/70 to-white/55 px-4 py-3 shadow-2xl shadow-slate-950/20 backdrop-blur-2xl dark:border-white/30 dark:from-slate-900/90 dark:via-slate-900/75 dark:to-slate-950/65 dark:shadow-black/40 sm:px-6 lg:px-10">
+        <span class="pointer-events-none absolute left-10 right-10 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent"></span>
+        <a href="#home" id="home-link" class="flex items-center gap-3">
+          <img src="https://img.magnific.com/premium-psd/3d-cartoon-earth-globe-with-clouds-ring_1159020-727.jpg?semt=ais_hybrid&amp;w=740&amp;q=80" alt="World Explorer Earth logo" class="h-12 w-12 rounded-full border border-white/50 object-cover shadow-lg shadow-emerald-500/30">
+          <span>
+            <span class="block text-lg font-extrabold sm:text-2xl">World<span class="text-emerald-600 dark:text-emerald-300">Explorer.</span></span>
+            <span class="block text-[9px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-300">Beyond Boundaries</span>
+          </span>
+        </a>
+        <div class="flex items-center justify-end gap-2 sm:gap-3">
+          <a href="#home" id="view-all" class="rounded-full bg-emerald-100 px-4 py-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-400/15 dark:text-emerald-200 dark:hover:bg-emerald-400/25"><i class="fa-solid fa-house mr-2"></i>Home</a>
+          <button id="view-saved" type="button" class="rounded-full border border-slate-300/70 bg-white/50 px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm hover:bg-white/80 dark:border-white/20 dark:bg-slate-800/60 dark:text-white dark:hover:bg-slate-700/80"><i class="fa-regular fa-bookmark mr-2"></i>Saved <span id="favorite-count" class="ml-1 rounded-full bg-emerald-100 px-2 py-1 text-xs text-emerald-800 dark:bg-emerald-300/15 dark:text-emerald-200">0</span></button>
+          <button id="compare-open" type="button" disabled class="rounded-full border border-slate-300/70 bg-white/50 px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm hover:bg-white/80 disabled:opacity-60 dark:border-white/20 dark:bg-slate-800/60 dark:text-white dark:hover:bg-slate-700/80"><i class="fa-solid fa-arrow-right-arrow-left mr-2"></i>Compare</button>
+          <a id="theme-toggle" href="#theme" role="button" aria-pressed="false" class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-gradient-to-b from-white/90 to-slate-100/75 px-4 py-3 text-sm font-bold text-slate-950 shadow-md shadow-slate-950/15 backdrop-blur-xl transition hover:border-emerald-500 hover:from-white dark:border-white/35 dark:from-slate-700/90 dark:to-slate-800/75 dark:text-white dark:hover:from-slate-700"><i id="theme-icon" class="fa-regular fa-sun"></i><span id="theme-label">Light Mode</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- PHONE HEADER: fixed compact brand with the site name and tagline -->
+    <header class="fixed inset-x-0 top-0 z-50 flex w-full items-center border-b border-white/50 bg-white/65 pt-[env(safe-area-inset-top)] text-slate-900 shadow-lg shadow-slate-950/10 backdrop-blur-xl dark:border-white/20 dark:bg-slate-950/65 dark:text-white lg:hidden">
+      <a href="#home" aria-label="World Explorer home" title="World Explorer" class="flex w-full items-center gap-2 px-3 py-1.5">
+        <img src="https://img.magnific.com/premium-psd/3d-cartoon-earth-globe-with-clouds-ring_1159020-727.jpg?semt=ais_hybrid&amp;w=740&amp;q=80" alt="World Explorer logo" class="h-8 w-8 shrink-0 rounded-full border-2 border-emerald-400/70 object-cover shadow-sm">
+        <span class="min-w-0">
+          <span class="block truncate text-xs font-extrabold leading-tight">World Explorer</span>
+          <span class="block truncate text-[9px] leading-tight text-slate-600 dark:text-slate-300">Explore the world without limits</span>
+        </span>
+      </a>
+    </header>
+
+    <!-- PHONE NAV: compact glass bar with small icons -->
+    <nav aria-label="Phone navigation" class="fixed inset-x-3 bottom-3 z-50 mx-auto flex w-auto items-center justify-around gap-0 rounded-full border border-white/60 bg-gradient-to-b from-white/80 via-white/65 to-white/50 px-2 py-1.5 shadow-2xl shadow-slate-950/25 backdrop-blur-2xl dark:border-white/25 dark:from-slate-900/90 dark:via-slate-900/75 dark:to-slate-950/70 dark:shadow-black/40 lg:hidden">
+      <a href="#home" id="mobile-view-all" aria-label="Home" title="Home" class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-xs text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-200"><i class="fa-solid fa-house"></i></a>
+      <button id="mobile-view-saved" type="button" aria-label="Saved countries" title="Saved" class="relative flex h-8 w-8 items-center justify-center rounded-xl text-xs text-slate-700 dark:text-white"><i class="fa-regular fa-bookmark"></i><span id="mobile-favorite-count" class="absolute -right-0.5 -top-0.5 min-w-3.5 rounded-full bg-emerald-500 px-1 text-center text-[8px] font-bold leading-3.5 text-white">0</span></button>
+      <button id="mobile-compare-open" type="button" aria-label="Compare saved countries" title="Compare" disabled class="flex h-8 w-8 items-center justify-center rounded-xl text-xs text-slate-700 disabled:opacity-40 dark:text-white"><i class="fa-solid fa-arrow-right-arrow-left"></i></button>
+      <button id="mobile-theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode" class="flex h-8 w-8 items-center justify-center rounded-xl text-xs text-slate-700 dark:text-white"><i id="mobile-theme-icon" class="fa-solid fa-sun"></i></button>
+    </nav>
+
+    <main id="home">
+      <!-- HERO: dark glass design with the discovery message and totals -->
+      <section class="relative flex min-h-screen items-center overflow-hidden bg-slate-900 pt-8 text-white lg:pt-28">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReaAy8z0WQGxaHGaIQFYAnDLvCopKqywTgsRIHsPsWrEK1AKtPsWzVKgU&amp;s=10" alt="" class="absolute inset-0 h-full w-full object-cover object-center opacity-70 blur-sm">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/45 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+
+        <div class="relative z-10 mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
+          <div class="max-w-2xl">
+            <p class="inline-flex items-center gap-3 rounded-full border border-emerald-300/40 bg-emerald-300/10 px-5 py-3 text-xs font-bold uppercase tracking-widest text-emerald-100 backdrop-blur-xl">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>Discover Without Limits
+            </p>
+            <h1 class="mt-8 text-5xl font-extrabold leading-none sm:text-6xl lg:text-8xl">
+              Explore the <span class="mt-2 block bg-gradient-to-r from-emerald-300 to-green-500 bg-clip-text text-transparent">World.</span>
+            </h1>
+            <p class="mt-6 max-w-lg text-base leading-relaxed text-slate-200 sm:text-xl">
+              Discover countries, explore cultures, and find your next favorite destination.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a href="#countries" id="explore-countries" class="rounded-full border border-emerald-200/60 bg-gradient-to-b from-emerald-300 to-emerald-500 px-7 py-4 font-bold text-slate-950 shadow-lg shadow-emerald-500/30 hover:-translate-y-1">
+                <i class="fa-regular fa-compass mr-2"></i>Explore Countries
+              </a>
+              <button id="hero-saved" type="button" class="rounded-full border border-white/40 bg-white/10 px-7 py-4 font-bold text-white backdrop-blur-xl hover:bg-white/20">
+                <i class="fa-regular fa-bookmark mr-2"></i>My Collection
+              </button>
+            </div>
+
+            <div class="mt-12 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
+              <div class="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-xl">
+                <p id="total-countries" class="text-3xl font-black">—</p>
+                <p class="mt-1 text-xs uppercase tracking-wider text-slate-300">Countries</p>
+              </div>
+              <div class="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-xl">
+                <p id="total-regions" class="text-3xl font-black">—</p>
+                <p class="mt-1 text-xs uppercase tracking-wider text-slate-300">Regions</p>
+              </div>
+              <div class="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-xl">
+                <p id="hero-saved-count" class="text-3xl font-black">0</p>
+                <p class="mt-1 text-xs uppercase tracking-wider text-slate-300">Saved Countries</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COUNTRY LIST: search, region filter, sort, and cards -->
+      <section id="countries" class="scroll-mt-28 bg-slate-100 px-0 pb-32 pt-16 dark:bg-slate-950 lg:px-0 lg:py-24">
+        <div class="mx-auto max-w-7xl px-5 sm:px-8">
+          <div class="mb-8">
+            <p class="inline-flex items-center gap-2 rounded-full border border-emerald-300/40 bg-emerald-100 px-4 py-2 text-xs font-bold text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200">
+              <i class="fa-solid fa-globe"></i>DISCOVER THE WORLD
+            </p>
+            <h2 class="mt-5 text-4xl font-extrabold sm:text-5xl">Explore <span class="text-emerald-700 dark:text-emerald-300">Countries</span></h2>
+            <p id="view-description" class="mt-3 text-slate-600 dark:text-slate-400">Find, compare and explore countries around the globe.</p>
+          </div>
+
+          <div class="grid gap-3 rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-xl dark:border-white/15 dark:bg-white/5 sm:grid-cols-2 lg:grid-cols-6">
+            <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 focus-within:border-emerald-500 dark:border-white/15 dark:bg-slate-950 sm:col-span-2 lg:col-span-3">
+              <i class="fa-solid fa-magnifying-glass text-emerald-600 dark:text-emerald-300"></i>
+              <input id="country-search" type="search" placeholder="Search country..." aria-label="Search countries" class="w-full bg-transparent text-slate-900 outline-none placeholder:text-slate-400 dark:text-white">
+              <button id="clear-search" type="button" aria-label="Clear search" class="hidden text-slate-500 hover:text-rose-500"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <label class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-white/15 dark:bg-slate-950">
+              <i class="fa-solid fa-earth-americas text-emerald-600 dark:text-emerald-300"></i>
+              <select id="region-filter" aria-label="Filter by region" class="w-full bg-transparent text-slate-900 outline-none dark:text-white">
+                <option value="all">All Regions</option>
+              </select>
+            </label>
+
+            <label class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-white/15 dark:bg-slate-950">
+              <i class="fa-solid fa-sort text-emerald-600 dark:text-emerald-300"></i>
+              <select id="sort-select" aria-label="Sort countries" class="w-full bg-transparent text-slate-900 outline-none dark:text-white">
+                <option value="name">Sort: A to Z</option>
+                <option value="population">Population: High to Low</option>
+                <option value="area">Area: Largest First</option>
+              </select>
+            </label>
+
+            <button id="refresh-button" type="button" class="rounded-2xl bg-emerald-600 px-4 py-3 font-bold text-white hover:bg-emerald-700 dark:bg-emerald-400 dark:text-slate-950">
+              <i id="refresh-icon" class="fa-solid fa-rotate-right mr-2"></i><span id="refresh-label">Refresh</span>
+            </button>
+          </div>
+
+          <div class="my-7 flex flex-wrap items-center justify-between gap-3">
+            <p id="results-summary" aria-live="polite" class="text-sm font-semibold text-slate-600 dark:text-slate-300">Loading countries...</p>
+            <div>
+              <p id="compare-hint" class="text-sm text-slate-500 dark:text-slate-400">Save two countries to compare.</p>
+              <button id="reset-filters" type="button" class="mt-2 text-xs font-bold text-emerald-700 underline dark:text-emerald-300">Reset search and filters</button>
+            </div>
+          </div>
+
+          <div id="country-grid" class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-300 bg-white px-4 pb-32 pt-8 text-center text-sm text-slate-600 dark:border-white/15 dark:bg-slate-950 dark:text-slate-300 lg:px-0 lg:pb-8">
+      <p class="font-semibold">Made by <span class="text-xl font-black tracking-wide text-emerald-700 dark:text-emerald-300"><span class="text-3xl">R</span>adheshyam Jangir</span></p>
+      <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">World Explorer · Beyond Boundaries</p>
+    </footer>
+  </div>
+
+  <!-- COUNTRY CARD: JavaScript copies this card for each country -->
+  <template id="country-template">
+    <article class="group overflow-hidden rounded-2xl border border-white/20 bg-white shadow-xl shadow-slate-900/10 transition hover:-translate-y-1 hover:border-emerald-400/60 sm:rounded-3xl dark:bg-slate-800/70 dark:shadow-black/20">
+      <div class="relative flex h-20 items-center justify-center overflow-hidden bg-slate-200 sm:h-40 lg:h-48 dark:bg-slate-900">
+        <img class="country-flag h-full w-full object-contain p-2 transition duration-500 group-hover:scale-105 sm:p-4" alt="" loading="lazy">
+        <span class="country-region absolute left-2 top-2 rounded-full border border-white/30 bg-black/40 px-2 py-1 text-[10px] font-semibold text-white backdrop-blur sm:left-3 sm:top-3 sm:px-3 sm:py-1.5 sm:text-xs"></span>
+        <button type="button" class="save-button absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full border border-white/40 bg-black/40 text-white backdrop-blur hover:bg-emerald-500 sm:right-3 sm:top-3 sm:h-11 sm:w-11" aria-label="Save country" aria-pressed="false">
+          <i class="save-icon fa-regular fa-bookmark text-xs sm:text-lg"></i>
+        </button>
+      </div>
+      <div class="rounded-t-2xl border-t border-white/20 bg-gradient-to-br from-slate-100 to-white p-2 sm:rounded-t-3xl sm:p-5 dark:from-slate-800 dark:to-slate-900">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="country-name min-w-0 line-clamp-2 text-xs font-extrabold leading-tight sm:text-xl"></h3>
+          <span class="country-code shrink-0 rounded-full bg-slate-200 px-1.5 py-0.5 text-[9px] font-bold text-slate-600 sm:px-3 sm:py-1 sm:text-xs dark:bg-white/10 dark:text-slate-200"></span>
+        </div>
+        <p class="mt-1 flex min-w-0 items-center text-[10px] leading-tight text-slate-600 sm:mt-2 sm:text-sm dark:text-slate-300"><i class="fa-solid fa-location-dot mr-1 shrink-0 text-emerald-600 sm:mr-2 dark:text-emerald-300"></i><span class="country-capital block min-w-0 truncate"></span></p>
+        <div class="my-2 grid grid-cols-2 gap-1 border-y border-slate-300/50 py-2 sm:my-4 sm:gap-3 sm:py-4 dark:border-white/10">
+          <div><p class="text-[9px] text-slate-500 sm:text-xs dark:text-slate-400">Population</p><p class="country-population mt-0.5 break-words text-[10px] font-bold sm:mt-1 sm:text-sm"></p></div>
+          <div><p class="text-[9px] text-slate-500 sm:text-xs dark:text-slate-400">Area</p><p class="country-area mt-0.5 break-words text-[10px] font-bold sm:mt-1 sm:text-sm"></p></div>
+        </div>
+        <button type="button" class="details-button flex w-full items-center justify-between rounded-full border border-slate-300 bg-white/60 px-2 py-1.5 text-[10px] font-bold hover:border-emerald-400 sm:px-4 sm:py-3 sm:text-sm dark:border-white/10 dark:bg-white/5">
+          View Details <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-300 text-slate-950 sm:h-8 sm:w-8"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+      </div>
+    </article>
+  </template>
+
+  <!-- SKELETON CARD: different from a country card, so no old sample country appears -->
+  <template id="skeleton-template">
+    <article aria-hidden="true" class="overflow-hidden rounded-2xl border border-white/15 bg-slate-800/50 p-3 sm:rounded-3xl sm:p-4">
+      <div class="h-20 animate-pulse rounded-xl bg-gradient-to-r from-slate-700 via-slate-600 to-slate-700 sm:h-44 sm:rounded-2xl"></div>
+      <div class="mt-3 h-5 w-2/3 animate-pulse rounded-full bg-slate-700 sm:mt-5 sm:h-6"></div>
+      <div class="mt-2 h-3 w-1/2 animate-pulse rounded-full bg-slate-700/80 sm:mt-4 sm:h-4"></div>
+      <div class="mt-3 h-8 animate-pulse rounded-2xl bg-slate-700/80 sm:mt-5 sm:h-12"></div>
+    </article>
+  </template>
+
+  <!-- DETAILS DIALOG -->
+  <dialog id="details-dialog" class="m-auto max-h-[85vh] w-11/12 max-w-3xl overflow-y-auto rounded-3xl border border-white/20 bg-white p-6 text-slate-900 shadow-2xl backdrop:bg-black/70 dark:bg-slate-900 dark:text-white sm:p-8">
+    <div class="mb-6 flex items-center justify-between gap-3">
+      <h2 id="details-title" class="text-2xl font-extrabold"></h2>
+      <button id="details-close" type="button" class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 dark:bg-white/10" aria-label="Close details"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="details-content"></div>
+  </dialog>
+
+  <!-- COMPARISON DIALOG -->
+  <dialog id="compare-dialog" class="m-auto max-h-[85vh] w-11/12 max-w-5xl overflow-y-auto rounded-3xl border border-white/20 bg-white p-6 text-slate-900 shadow-2xl backdrop:bg-black/70 dark:bg-slate-900 dark:text-white sm:p-8">
+    <div class="mb-6 flex items-center justify-between gap-3">
+      <h2 class="text-2xl font-extrabold">Compare Saved Countries</h2>
+      <button id="compare-close" type="button" class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 dark:bg-white/10" aria-label="Close comparison"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="mb-5 grid gap-3 sm:grid-cols-2">
+      <label class="rounded-2xl border border-slate-200 bg-slate-100 p-3 text-sm dark:border-white/10 dark:bg-slate-950">
+        First country<select id="compare-first" class="mt-2 w-full bg-transparent p-2"></select>
+      </label>
+      <label class="rounded-2xl border border-slate-200 bg-slate-100 p-3 text-sm dark:border-white/10 dark:bg-slate-950">
+        Second country<select id="compare-second" class="mt-2 w-full bg-transparent p-2"></select>
+      </label>
+    </div>
+    <p class="mb-4 rounded-xl bg-slate-100 px-4 py-3 text-xs font-semibold text-slate-600 dark:bg-white/5 dark:text-slate-300">
+      <span class="text-emerald-700 dark:text-emerald-300">Green ✓: lower population or larger area</span>
+      <span class="mx-2 text-slate-400">·</span>
+      <span class="text-rose-700 dark:text-rose-300">Red: higher population or smaller area</span>
+    </p>
+    <div id="compare-content" class="grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
